@@ -1,0 +1,8 @@
+# FulfillAI 2.0 upgrade
+Stop Uvicorn (Ctrl+C). Back up your entire existing project, including data/inventory.db. Extract the upgrade ZIP to a separate temporary directory. Copy app.py, engine.py, static/index.html, static/dashboard.js and tests/test_v2.py into the corresponding paths in your existing project. Do not replace your data directory, requirements.txt, forecast.py or .venv. Keep only one project tree. The database automatically adds a nullable decision column; old orders retain their routes but have no historical decision snapshot. Run `python -m pytest tests/ -q`, then `python -m uvicorn app:app --reload`. Open http://127.0.0.1:8000 and press Ctrl+F5.
+
+## Demo
+Create an order for a quantity greater than North's stock but within East's stock, destination North. Process pending orders and click Details. The allocation snapshot shows stock before allocation, candidate distances, selection reasons and direct-edge comparison (where available). Cancel and confirm the snapshot remains unchanged. Run a +30% demand scenario and verify stock is unchanged. Scenario uses ceiling rounding for conservative planning; baseline dashboard retains original rounding. Low stock highlighting is a fixed threshold of 20 units, not an ML prediction. Forecasts remain synthetic and network-wide, not warehouse-specific. Existing orders cannot have historical decisions reconstructed reliably.
+
+## Testing
+Original 7 tests plus 3 new tests passed on Linux Python 3.13.5. JavaScript syntax checked with Node. Windows Python 3.14.5 and browser interactions not independently tested. No new dependencies. Existing Python 3.14 environment should be retained.
