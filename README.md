@@ -172,6 +172,21 @@ docs/screenshots/      Actual application screenshots
 - No authentication, real carriers, payment processing or production deployment.
 - Cancellation assumes no physical shipment; unfulfilled orders must be recreated to retry.
 
+## Live Deployment
+
+FulfillInventory is deployed on Render and accessible online.
+
+- Live Application: https://fulfillinventory.onrender.com
+- API Documentation: https://fulfillinventory.onrender.com/docs
+
+### Deployment Limitations
+
+- Free-tier hosting may experience cold starts.
+- SQLite data may reset when the instance restarts.
+- Forecasting uses synthetic historical sales data.
+- This project is a functional prototype, not a
+  production-scale fulfillment system.
+  
 The normal forecast and scenario planner use different buffer rounding rules, so a zero-surge scenario may differ by one unit per product.
 
 This is an AI-assisted educational software engineering prototype. The screenshots show a local demonstration, not production operations.
